@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finora - Smart Financial Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="text-slate-100">
+    
+    <nav class="glass-card border-b border-slate-700/50 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-xl font-bold">F</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent">Finora</h1>
+                        <p class="text-xs text-slate-400">Smart Financial Management</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <input type="month" id="monthSelector" 
+                           class="input-field mb-0 w-44">
+                    <button class="p-2 rounded-lg hover:bg-slate-800 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <div class="grid grid-cols-12 gap-6">
+            
+            <aside class="col-span-12 lg:col-span-2">
+                <div class="sidebar-nav glass-card p-4 rounded-xl">
+                    <div class="nav-item active">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <span>Analytics</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Transactions</span>
+                    </div>
+                </div>
+            </aside>
+
+            
+            <main class="col-span-12 lg:col-span-10">
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card glass-card p-6 rounded-xl hover:scale-105 transition-transform">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-emerald-500/10 rounded-lg">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-emerald-400 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                +12.5%
+                            </span>
+                        </div>
+                        <h3 class="text-sm font-medium text-slate-400 mb-1">Total Income</h3>
+                        <p class="text-3xl font-bold text-emerald-400" id="totalIncome">₹0.00</p>
+                    </div>
+
+                    <div class="stat-card glass-card p-6 rounded-xl hover:scale-105 transition-transform">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-rose-500/10 rounded-lg">
+                                <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-rose-400 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                                </svg>
+                                -8.3%
+                            </span>
+                        </div>
+                        <h3 class="text-sm font-medium text-slate-400 mb-1">Total Expenses</h3>
+                        <p class="text-3xl font-bold text-rose-400" id="totalExpenses">₹0.00</p>
+                    </div>
+
+                    <div class="stat-card glass-card p-6 rounded-xl hover:scale-105 transition-transform">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-500/10 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-blue-400">Monthly</span>
+                        </div>
+                        <h3 class="text-sm font-medium text-slate-400 mb-1">Net Savings</h3>
+                        <p class="text-3xl font-bold text-blue-400" id="savings">₹0.00</p>
+                    </div>
+
+                    <div class="stat-card glass-card p-6 rounded-xl hover:scale-105 transition-transform">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-violet-500/10 rounded-lg">
+                                <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-violet-400" id="savingsRate">0%</span>
+                        </div>
+                        <h3 class="text-sm font-medium text-slate-400 mb-1">Savings Rate</h3>
+                        <p class="text-3xl font-bold text-violet-400" id="savingsRateValue">0%</p>
+                    </div>
+                </div>
+
+                
+                <div class="glass-card p-6 rounded-xl mb-8">
+                    <h2 class="text-lg font-semibold mb-4">Quick Actions</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button onclick="showModal('incomeModal')" 
+                                class="btn-primary py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Add Income
+                        </button>
+                        <button onclick="showModal('budgetModal')" 
+                                class="btn-primary py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            Set Budget
+                        </button>
+                        <button onclick="showModal('expenseModal')" 
+                                class="btn-primary py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                            </svg>
+                            Add Expense
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-card p-6 rounded-xl">
+                        <h2 class="text-lg font-semibold mb-4">Budget vs Actual</h2>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <h2 class="text-lg font-semibold mb-4">Monthly Trend</h2>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <h2 class="text-lg font-semibold mb-4">Expense Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <h2 class="text-lg font-semibold mb-4">Budget Progress</h2>
+                        <div id="budgetProgress" class="space-y-4">
+                            <p class="text-sm text-slate-400 text-center py-8">Set budgets to see progress</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold">Category Breakdown</h2>
+                        <button class="text-sm text-violet-400 hover:text-violet-300 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Export
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full" id="comparisonTable">
+                            <thead>
+                                <tr class="border-b border-slate-700">
+                                    <th class="text-left py-4 px-4 text-sm font-semibold text-slate-400">Category</th>
+                                    <th class="text-right py-4 px-4 text-sm font-semibold text-slate-400">Budget</th>
+                                    <th class="text-right py-4 px-4 text-sm font-semibold text-slate-400">Spent</th>
+                                    <th class="text-right py-4 px-4 text-sm font-semibold text-slate-400">Remaining</th>
+                                    <th class="text-center py-4 px-4 text-sm font-semibold text-slate-400">Status</th>
+                                    <th class="text-center py-4 px-4 text-sm font-semibold text-slate-400">Progress</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-12 text-slate-500">
+                                        <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                        No budget data available
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <div id="incomeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Add Income</h2>
+                <button onclick="hideModal('incomeModal')" class="text-slate-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="incomeForm">
+                <input type="number" id="incomeAmount" placeholder="Amount (₹)" required step="0.01" min="0" class="input-field">
+                <input type="text" id="incomeSource" placeholder="Source (e.g., Salary)" required class="input-field">
+                <div class="flex gap-3">
+                    <button type="submit" class="btn-primary flex-1 py-3 rounded-lg font-semibold">Add Income</button>
+                    <button type="button" onclick="hideModal('incomeModal')" class="flex-1 py-3 rounded-lg font-semibold bg-slate-700 hover:bg-slate-600 transition-colors">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="budgetModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Set Budget</h2>
+                <button onclick="hideModal('budgetModal')" class="text-slate-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="budgetForm">
+                <select id="budgetCategory" required class="input-field">
+                    <option value="">Select Category</option>
+                    <option value="Food">🍽️ Food</option>
+                    <option value="Transport">🚗 Transport</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Bills">📄 Bills</option>
+                    <option value="Healthcare">🏥 Healthcare</option>
+                    <option value="Education">📚 Education</option>
+                    <option value="Investment">💼 Investment</option>
+                    <option value="Other">📦 Other</option>
+                </select>
+                <input type="number" id="budgetAmount" placeholder="Planned Amount (₹)" required step="0.01" min="0" class="input-field">
+                <div class="flex gap-3">
+                    <button type="submit" class="btn-primary flex-1 py-3 rounded-lg font-semibold">Set Budget</button>
+                    <button type="button" onclick="hideModal('budgetModal')" class="flex-1 py-3 rounded-lg font-semibold bg-slate-700 hover:bg-slate-600 transition-colors">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="expenseModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Add Expense</h2>
+                <button onclick="hideModal('expenseModal')" class="text-slate-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="expenseForm">
+                <select id="expenseCategory" required class="input-field">
+                    <option value="">Select Category</option>
+                    <option value="Food">🍽️ Food</option>
+                    <option value="Transport">🚗 Transport</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Bills">📄 Bills</option>
+                    <option value="Healthcare">🏥 Healthcare</option>
+                    <option value="Education">📚 Education</option>
+                    <option value="Investment">💼 Investment</option>
+                    <option value="Other">📦 Other</option>
+                </select>
+                <input type="number" id="expenseAmount" placeholder="Amount (₹)" required step="0.01" min="0" class="input-field">
+                <input type="text" id="expenseDescription" placeholder="Description (optional)" class="input-field">
+                <input type="date" id="expenseDate" required class="input-field">
+                <div class="flex gap-3">
+                    <button type="submit" class="btn-primary flex-1 py-3 rounded-lg font-semibold">Add Expense</button>
+                    <button type="button" onclick="hideModal('expenseModal')" class="flex-1 py-3 rounded-lg font-semibold bg-slate-700 hover:bg-slate-600 transition-colors">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
